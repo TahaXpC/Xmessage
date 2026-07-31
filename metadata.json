@@ -1,0 +1,10 @@
+{
+  "name": "MailMessenger - Email Chat & AI Assistant",
+  "description": "A messenger-style chat app powered by Gmail featuring voice recording, speech-to-text transcription, and an embedded Gemini AI assistant.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

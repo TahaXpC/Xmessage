@@ -1,0 +1,110 @@
+import { ChatMessage, ChatContact } from "../types";
+
+export const GEMINI_CONTACT: ChatContact = {
+  email: "gemini-assistant@ai.studio",
+  name: "دستیار هوش مصنوعی Gemini",
+  picture: "https://api.dicebear.com/7.x/bottts/svg?seed=gemini",
+  lastMessage: "سلام! من دستیار هوشمند شما هستم. چطور می‌توانم کمکتان کنم؟",
+  lastTimestamp: Date.now() - 1000 * 60 * 5,
+  unreadCount: 0,
+  isAi: true,
+};
+
+export const INITIAL_MOCK_CONTACTS: ChatContact[] = [
+  GEMINI_CONTACT,
+  {
+    email: "sara.rezaei@example.com",
+    name: "سارا رضایی",
+    picture: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sara",
+    lastMessage: "جلسه فردا ساعت ۱۰ برگزار میشه؟ پیام صوتی برات فرستادم.",
+    lastTimestamp: Date.now() - 1000 * 60 * 30,
+    unreadCount: 1,
+  },
+  {
+    email: "ali.tehrani@example.com",
+    name: "علی تهرانی",
+    picture: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ali",
+    lastMessage: "فایل گزاره پروژه ارسال شد. لطفاً بررسی کنید.",
+    lastTimestamp: Date.now() - 1000 * 60 * 120,
+    unreadCount: 0,
+  },
+  {
+    email: "maryam.karimi@example.com",
+    name: "مریم کریمی",
+    picture: "https://api.dicebear.com/7.x/avataaars/svg?seed=Maryam",
+    lastMessage: "Great! Let's schedule a call tomorrow afternoon.",
+    lastTimestamp: Date.now() - 1000 * 60 * 360,
+    unreadCount: 0,
+  },
+];
+
+export const INITIAL_MOCK_MESSAGES: Record<string, ChatMessage[]> = {
+  "gemini-assistant@ai.studio": [
+    {
+      id: "msg-ai-1",
+      threadId: "thread-ai",
+      senderEmail: "gemini-assistant@ai.studio",
+      senderName: "دستیار هوش مصنوعی Gemini",
+      recipientEmail: "me",
+      subject: "خوش آمدید",
+      body: "سلام! من دستیار هوشمند پیام‌رسان شما هستم. می‌توانید از من برای نگارش ایمیل، خلاصه کردن گفتگوها، ترجمه متون و پاسخ به سوالات استفاده کنید. همچنین می‌توانید صدای خود را ضبط کنید تا آن را دقیقاً به متن تبدیل کنم!",
+      snippet: "سلام! من دستیار هوشمند پیام‌رسان شما هستم.",
+      timestamp: Date.now() - 1000 * 60 * 5,
+      isMe: false,
+      isAi: true,
+    },
+  ],
+  "sara.rezaei@example.com": [
+    {
+      id: "msg-sara-1",
+      threadId: "thread-sara",
+      senderEmail: "sara.rezaei@example.com",
+      senderName: "سارا رضایی",
+      recipientEmail: "me",
+      subject: "هماهنگی جلسه پروژه",
+      body: "سلام روز بخیر، درباره پروژه جدید سوال داشتم. آیا فردا وقت داری صحبت کنیم؟",
+      snippet: "سلام روز بخیر، درباره پروژه جدید سوال داشتم.",
+      timestamp: Date.now() - 1000 * 60 * 45,
+      isMe: false,
+    },
+    {
+      id: "msg-sara-2",
+      threadId: "thread-sara",
+      senderEmail: "me",
+      senderName: "من",
+      recipientEmail: "sara.rezaei@example.com",
+      subject: "Re: هماهنگی جلسه پروژه",
+      body: "سلام سارا جان. بله فردا پیش از ظهر وقتم آزاده. ساعت ۱۰ خوبه؟",
+      snippet: "بله فردا پیش از ظهر وقتم آزاده.",
+      timestamp: Date.now() - 1000 * 60 * 35,
+      isMe: true,
+    },
+    {
+      id: "msg-sara-3",
+      threadId: "thread-sara",
+      senderEmail: "sara.rezaei@example.com",
+      senderName: "سارا رضایی",
+      recipientEmail: "me",
+      subject: "Re: هماهنگی جلسه پروژه",
+      body: "عالیه! پیام صوتی زیر رو هم درباره نکات جلسه برات فرستادم:",
+      snippet: "جلسه فردا ساعت ۱۰ برگزار میشه؟ پیام صوتی برات فرستادم.",
+      timestamp: Date.now() - 1000 * 60 * 30,
+      isMe: false,
+      transcribedText: "سلام، من سارا هستم. برای جلسه فردا نکات اصلی رو تو گزارش آوردم، لطفاً قبل از ۱۰ نگاهی بش بنداز. ممنون!",
+    },
+  ],
+  "ali.tehrani@example.com": [
+    {
+      id: "msg-ali-1",
+      threadId: "thread-ali",
+      senderEmail: "ali.tehrani@example.com",
+      senderName: "علی تهرانی",
+      recipientEmail: "me",
+      subject: "ارسال فایل مستندات",
+      body: "فایل گزاره پروژه ارسال شد. لطفاً بررسی کنید و نظرتون رو بفرمایید.",
+      snippet: "فایل گزاره پروژه ارسال شد.",
+      timestamp: Date.now() - 1000 * 60 * 120,
+      isMe: false,
+    },
+  ],
+};
